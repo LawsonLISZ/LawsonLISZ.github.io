@@ -19,7 +19,7 @@
       --max-width: 1024px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -87,7 +87,7 @@
 
     /* 首屏标题区 */
     .hero {
-      padding: 72px 0 48px;
+      padding: 72px 0 40px;
       text-align: center;
     }
 
@@ -107,9 +107,121 @@
       font-weight: 400;
     }
 
-    /* 网页应用网格 */
+    /* 搜索栏 */
+    .search-bar-wrap {
+      max-width: 560px;
+      margin: 0 auto 44px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 4px 14px 4px 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(0, 102, 204, 0.1);
+    }
+
+    .search-icon {
+      color: var(--text-secondary);
+      font-size: 15px;
+      margin-right: 10px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .search-input {
+      flex: 1;
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 15px;
+      padding: 9px 0;
+      font-family: inherit;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .search-clear {
+      display: none;
+      border: none;
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .search-clear.visible {
+      display: inline-block;
+    }
+
+    .search-clear:hover {
+      background: rgba(0, 0, 0, 0.11);
+      color: var(--text-primary);
+    }
+
+    .search-status {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+      min-height: 20px;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* 网页应用分类与网格 */
     .apps-section {
       padding-bottom: 88px;
+    }
+
+    .category-block {
+      margin-bottom: 44px;
+    }
+
+    .category-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .category-block.is-hidden {
+      display: none;
+    }
+
+    .category-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 16px;
     }
 
     .app-grid {
@@ -130,6 +242,10 @@
         box-shadow 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
 
+    .app-card.is-hidden {
+      display: none;
+    }
+
     .app-card:hover {
       transform: translateY(-2px);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
@@ -139,7 +255,30 @@
       font-size: 21px;
       font-weight: 600;
       letter-spacing: -0.015em;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .app-meta {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-desc {
+      font-size: 14px;
+      color: var(--text-primary);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .app-note {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      padding-left: 10px;
+      border-left: 2px solid var(--border-subtle);
       word-break: break-word;
     }
 
@@ -147,7 +286,7 @@
       font-size: 13px;
       color: var(--text-secondary);
       word-break: break-all;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .app-action {
@@ -192,7 +331,13 @@
 
     @media (max-width: 600px) {
       .hero {
-        padding: 52px 0 36px;
+        padding: 52px 0 32px;
+      }
+      .search-bar-wrap {
+        margin-bottom: 36px;
+      }
+      .category-block {
+        margin-bottom: 36px;
       }
       .app-card {
         padding: 22px;
@@ -215,98 +360,217 @@
   <main class="container">
     <section class="hero">
       <h1>欢迎访问👋</h1>
-      <p>此站点收录了我在 GitHub 上部署的 Web 工具🛠</p>
+      <p>此站点收录了我在 GitHub 上部署的 Web 工具应用🛠</p>
     </section>
 
-    <section id="apps" class="apps-section" aria-label="网页应用列表">
-      <div class="app-grid">
-        <!-- ==================== 现有网页应用入口 ==================== -->
+    <div class="search-bar-wrap">
+      <div class="search-box" role="search">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="toolSearchInput"
+          class="search-input"
+          type="search"
+          placeholder="搜索工具名称、功能、注意事项或关键词..."
+          aria-label="搜索工具"
+          autocomplete="off"
+        />
+        <button id="toolSearchClear" class="search-clear" type="button" aria-label="清空搜索">清空</button>
+      </div>
+      <div id="searchStatus" class="search-status" aria-live="polite"></div>
+    </div>
 
+    <section id="apps" class="apps-section" aria-label="网页应用列表">
+      <div class="category-block">
+        <h2 class="category-title">图文工具</h2>
+        <div class="app-grid">
           <a class="app-card" href="https://lawsonlisz.github.io/notepad/" target="_blank" rel="noopener noreferrer">
             <div>
-              <h2 class="app-title">📝文本工具箱</h2>
+              <h3 class="app-title">📝文本工具箱 (Notepad)</h3>
+              <div class="app-meta">
+                <p class="app-desc">记事本及其他文本工具</p>
+                <p class="app-note">⚠所有更改仅保留在本地浏览器内，重要内容请及时保存备份</p>
+              </div>
               <p class="app-url">lawsonlisz.github.io/notepad/</p>
-            </div>
-            <span class="app-action">打开应用</span>
-          </a>
-
-          <a class="app-card" href="https://lawsonlisz.github.io/bentopdf/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <h2 class="app-title">📕PDF工具箱</h2>
-              <p class="app-url">lawsonlisz.github.io/bentopdf/</p>
-            </div>
-            <span class="app-action">打开应用</span>
-          </a>
-        
-          <a class="app-card" href="https://lawsonlisz.github.io/squoosh/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <h2 class="app-title">📷图片工具箱</h2>
-              <p class="app-url">lawsonlisz.github.io/squoosh/</p>
             </div>
             <span class="app-action">打开应用</span>
           </a>
 
           <a class="app-card" href="https://lawsonlisz.github.io/drawio/" target="_blank" rel="noopener noreferrer">
             <div>
-              <h2 class="app-title">📈图表工具箱</h2>
+              <h3 class="app-title">📈图表工具箱 (Draw.io)</h3>
+              <div class="app-meta">
+                <p class="app-desc">流程图/架构图/思维导图绘制工具</p>
+                <p class="app-note">⚠所有更改仅保留在本地浏览器内，重要内容请及时保存备份</p>
+              </div>
               <p class="app-url">lawsonlisz.github.io/drawio/</p>
             </div>
             <span class="app-action">打开应用</span>
           </a>
+        </div>
+      </div>
 
+      <div class="category-block">
+        <h2 class="category-title">剪辑工具</h2>
+        <div class="app-grid">
+          <a class="app-card" href="https://lawsonlisz.github.io/openreel-video/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3 class="app-title">🎬剪辑工具箱 (OpenReel Video)</h3>
+              <div class="app-meta">
+                <p class="app-desc">非线性多轨道音视频剪辑工具</p>
+                <p class="app-note">⚠所有更改仅保留在本地浏览器内，重要内容请及时保存备份</p>
+              </div>
+              <p class="app-url">lawsonlisz.github.io/openreel-video/</p>
+            </div>
+            <span class="app-action">打开应用</span>
+          </a>
+
+          <a class="app-card" href="https://lawsonlisz.github.io/freecut/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3 class="app-title">🎬剪辑工具箱 (FreeCut)</h3>
+              <div class="app-meta">
+                <p class="app-desc">非线性多轨道音视频剪辑工具</p>
+                <p class="app-note">⚠所有更改仅保留在本地浏览器内，重要内容请及时保存备份。</p>
+              </div>
+              <p class="app-url">lawsonlisz.github.io/freecut/</p>
+            </div>
+            <span class="app-action">打开应用</span>
+          </a>
+
+          <a class="app-card" href="https://lawsonlisz.github.io/filmcraft/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3 class="app-title">🎬剪辑工具箱 (FilmCraft)</h3>
+              <div class="app-meta">
+                <p class="app-desc">非线性多轨道音视频剪辑工具</p>
+                <p class="app-note">⚠所有更改仅保留在本地浏览器内，重要内容请及时保存备份</p>
+              </div>
+              <p class="app-url">lawsonlisz.github.io/filmcraft/</p>
+            </div>
+            <span class="app-action">打开应用</span>
+          </a>
+
+          <a class="app-card" href="https://lawsonlisz.github.io/squoosh/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3 class="app-title">📷图片工具箱 (Squoosh)</h3>
+              <div class="app-meta">
+                <p class="app-desc">图片压缩/格式转换/尺寸调整工具</p>
+                <p class="app-note">⚠所有更改仅保留在本地浏览器内，重要内容请及时保存备份</p>
+              </div>
+              <p class="app-url">lawsonlisz.github.io/squoosh/</p>
+            </div>
+            <span class="app-action">打开应用</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="category-block">
+        <h2 class="category-title">实用工具</h2>
+        <div class="app-grid">
           <a class="app-card" href="https://lawsonlisz.github.io/omni-tools/" target="_blank" rel="noopener noreferrer">
             <div>
-              <h2 class="app-title">🧰多功能工具箱</h2>
+              <h3 class="app-title">🧰多功能工具箱 (OmniTools)</h3>
+              <div class="app-meta">
+                <p class="app-desc">集合多种日常格式转换与文件处理小工具</p>
+                <p class="app-note">⚠所有更改仅保留在本地浏览器内，重要内容请及时保存备份</p>
+              </div>
               <p class="app-url">lawsonlisz.github.io/omni-tools/</p>
             </div>
             <span class="app-action">打开应用</span>
           </a>
 
+          <a class="app-card" href="https://lawsonlisz.github.io/ConverterNOW/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3 class="app-title">🔁多功能转换器 (ConverterNOW)</h3>
+              <div class="app-meta">
+                <p class="app-desc">文件格式转换工具</p>
+                <p class="app-note">⚠所有更改仅保留在本地浏览器内，重要内容请及时保存备份</p>
+              </div>
+              <p class="app-url">lawsonlisz.github.io/ConverterNOW/</p>
+            </div>
+            <span class="app-action">打开应用</span>
+          </a>
+
+          <a class="app-card" href="https://lawsonlisz.github.io/bentopdf/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3 class="app-title">📕PDF工具箱 (BentoPDF)</h3>
+              <div class="app-meta">
+                <p class="app-desc">PDF合并/拆分/压缩/编辑工具</p>
+                <p class="app-note">⚠所有更改仅保留在本地浏览器内，重要内容请及时保存备份</p>
+              </div>
+              <p class="app-url">lawsonlisz.github.io/bentopdf/</p>
+            </div>
+            <span class="app-action">打开应用</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="category-block">
+        <h2 class="category-title">折腾工具</h2>
+        <div class="app-grid">
           <a class="app-card" href="https://lawsonlisz.github.io/gjgjxweb/" target="_blank" rel="noopener noreferrer">
             <div>
-              <h2 class="app-title">🛠安卓调试工具箱</h2>
+              <h3 class="app-title">🛠安卓调试工具箱 (搞机工具箱)</h3>
+              <div class="app-meta">
+                <p class="app-desc">安卓设备调试工具</p>
+                <p class="app-note">⚠使用前请授予安卓设备和浏览器调试权限</p>
+              </div>
               <p class="app-url">lawsonlisz.github.io/gjgjxweb/</p>
             </div>
             <span class="app-action">打开应用</span>
           </a>
 
-        <a class="app-card" href="https://lawsonlisz.github.io/QringPrint-Web" target="_blank" rel="noopener noreferrer">
-          <div>
-            <h2 class="app-title">🖨热敏打印机客户端</h2>
-            <p class="app-url">lawsonlisz.github.io/QringPrint-Web</p>
-          </div>
-          <span class="app-action">打开应用</span>
-        </a>
-
-        <a class="app-card" href="https://lawsonlisz.github.io/aesl0213c-tlsr8250/" target="_blank" rel="noopener noreferrer">
-          <div>
-            <h2 class="app-title">🔖墨水屏价签客户端</h2>
-            <p class="app-url">lawsonlisz.github.io/aesl0213c-tlsr8250/</p>
-          </div>
-          <span class="app-action">打开应用</span>
-        </a>
-        
-        <!-- ========================================================= -->
-
-        <!--
-          【添加新网页应用空位说明】
-          当有新的网页应用时，复制下方整段 <a class="app-card">...</a> 粘贴到此处（或上方列表中），
-          只需替换三处内容：
-          1. href="..."           -> 新的网页应用完整链接
-          2. <h2 class="app-title"> -> 应用显示名称
-          3. <p class="app-url">    -> 展示用的简化网址文本
-
-          示例模板：
-          <a class="app-card" href="https://lawsonlisz.github.io/你的仓库名/" target="_blank" rel="noopener noreferrer">
+          <a class="app-card" href="https://lawsonlisz.github.io/QringPrint-Web" target="_blank" rel="noopener noreferrer">
             <div>
-              <h2 class="app-title">你的应用名称</h2>
-              <p class="app-url">lawsonlisz.github.io/你的仓库名/</p>
+              <h3 class="app-title">🖨热敏打印机客户端 (QringPrint)</h3>
+              <div class="app-meta">
+                <p class="app-desc">错题小印热敏打印机网页连接与打印客户端</p>
+                <p class="app-note">⚠使用时请开启蓝牙和位置权限并调整配置</p>
+              </div>
+              <p class="app-url">lawsonlisz.github.io/QringPrint-Web</p>
             </div>
             <span class="app-action">打开应用</span>
           </a>
-        -->
 
+          <a class="app-card" href="https://lawsonlisz.github.io/aesl0213c-tlsr8250/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3 class="app-title">🔖墨水屏价签客户端 (InkCard)</h3>
+              <div class="app-meta">
+                <p class="app-desc">TLSR8250墨水屏电子价签刷写与管理客户端</p>
+                <p class="app-note">⚠使用时请开启蓝牙权限并调整配置</p>
+              </div>
+              <p class="app-url">lawsonlisz.github.io/aesl0213c-tlsr8250/</p>
+            </div>
+            <span class="app-action">打开应用</span>
+          </a>
+        </div>
       </div>
+
+      <div id="emptyState" class="empty-state">
+        没有找到匹配的工具，试试换个关键词搜索吧。
+      </div>
+
+      <!--
+        【添加新网页应用空位说明】
+        在对应分类的 <div class="app-grid"> 内复制粘贴下方整段 <a class="app-card">...</a>，
+        只需替换对应内容：
+        1. href="..."           -> 新的网页应用完整链接
+        2. <h3 class="app-title"> -> 应用显示名称
+        3. <p class="app-desc">   -> 功能简介
+        4. <p class="app-note">   -> 个人备注 / 使用注意事项
+        5. <p class="app-url">    -> 展示用的简化网址文本
+
+        示例模板：
+        <a class="app-card" href="https://lawsonlisz.github.io/你的仓库名/" target="_blank" rel="noopener noreferrer">
+          <div>
+            <h3 class="app-title">你的应用名称</h3>
+            <div class="app-meta">
+              <p class="app-desc">功能简介：在这里填写功能说明。</p>
+              <p class="app-note">个人备注：在这里填写使用注意事项。</p>
+            </div>
+            <p class="app-url">lawsonlisz.github.io/你的仓库名/</p>
+          </div>
+          <span class="app-action">打开应用</span>
+        </a>
+      -->
     </section>
   </main>
 
@@ -316,5 +580,62 @@
       <span>Website made with love 🧡 by Lawson</span>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const input = document.getElementById("toolSearchInput");
+      const clearBtn = document.getElementById("toolSearchClear");
+      const statusEl = document.getElementById("searchStatus");
+      const emptyStateEl = document.getElementById("emptyState");
+      const categoryBlocks = Array.from(document.querySelectorAll(".category-block"));
+
+      const cardItems = categoryBlocks.flatMap((block) => {
+        const categoryName = (block.querySelector(".category-title")?.textContent || "").toLowerCase();
+        return Array.from(block.querySelectorAll(".app-card")).map((card) => ({
+          block,
+          card,
+          searchText: `${categoryName} ${card.textContent || ""}`.toLowerCase().replace(/\s+/g, " ")
+        }));
+      });
+
+      const totalCount = cardItems.length;
+
+      function updateSearch() {
+        const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        clearBtn.classList.toggle("visible", input.value.length > 0);
+
+        let matchedCount = 0;
+
+        cardItems.forEach(({ card, searchText }) => {
+          const isMatch = terms.every((term) => searchText.includes(term));
+          card.classList.toggle("is-hidden", !isMatch);
+          if (isMatch) matchedCount += 1;
+        });
+
+        categoryBlocks.forEach((block) => {
+          const hasVisibleCard = block.querySelectorAll(".app-card:not(.is-hidden)").length > 0;
+          block.classList.toggle("is-hidden", !hasVisibleCard);
+        });
+
+        if (terms.length === 0) {
+          statusEl.textContent = "";
+          emptyStateEl.classList.remove("visible");
+        } else if (matchedCount === 0) {
+          statusEl.textContent = `未找到包含“${input.value.trim()}”的工具`;
+          emptyStateEl.classList.add("visible");
+        } else {
+          statusEl.textContent = `找到 ${matchedCount} / ${totalCount} 个相关工具`;
+          emptyStateEl.classList.remove("visible");
+        }
+      }
+
+      input.addEventListener("input", updateSearch);
+      clearBtn.addEventListener("click", function () {
+        input.value = "";
+        updateSearch();
+        input.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
